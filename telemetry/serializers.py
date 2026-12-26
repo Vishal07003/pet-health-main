@@ -12,8 +12,14 @@ class TelemetryItemSerializer(serializers.Serializer):
     gyro_x = serializers.FloatField(required=False, allow_null=True, default=None)
     gyro_y = serializers.FloatField(required=False, allow_null=True, default=None)
     gyro_z = serializers.FloatField(required=False, allow_null=True, default=None)
+    temperature_c = serializers.FloatField(
+        required=False, allow_null=True, min_value=-55.0, max_value=125.0, default=None
+    )
     battery_level = serializers.IntegerField(
         required=False, allow_null=True, min_value=0, max_value=100, default=None
+    )
+    battery_voltage = serializers.FloatField(
+        required=False, allow_null=True, min_value=0.0, max_value=6.0, default=None
     )
     rssi = serializers.IntegerField(required=False, allow_null=True, default=None)
 
@@ -48,7 +54,9 @@ class TelemetryReadingSerializer(serializers.ModelSerializer):
             "gyro_y",
             "gyro_z",
             "accel_magnitude",
+            "temperature_c",
             "battery_level",
+            "battery_voltage",
             "rssi",
             "is_simulation",
             "received_at",

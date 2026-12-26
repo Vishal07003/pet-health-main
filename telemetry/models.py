@@ -35,7 +35,17 @@ class TelemetryReading(models.Model):
         help_text="Calculated Euclidean magnitude of acceleration",
     )
 
+    temperature_c = models.FloatField(
+        null=True,
+        blank=True,
+        help_text="Contact temperature in degrees Celsius (DS18B20)",
+    )
     battery_level = models.IntegerField(null=True, blank=True)
+    battery_voltage = models.FloatField(
+        null=True,
+        blank=True,
+        help_text="Battery voltage in volts (MAX17048)",
+    )
     rssi = models.IntegerField(null=True, blank=True, help_text="BLE / Wi-Fi Signal Strength in dBm")
     
     is_simulation = models.BooleanField(

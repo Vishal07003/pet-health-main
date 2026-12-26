@@ -186,7 +186,9 @@ class TelemetryIngestView(generics.CreateAPIView):
                 gyro_y=item.get("gyro_y"),
                 gyro_z=item.get("gyro_z"),
                 accel_magnitude=magnitude,
+                temperature_c=item.get("temperature_c"),
                 battery_level=item.get("battery_level"),
+                battery_voltage=item.get("battery_voltage"),
                 rssi=item.get("rssi"),
                 is_simulation=is_simulation,
             )
